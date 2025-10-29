@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW M4 Competition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rubik:wght@400;700&display=swap');
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Rubik', sans-serif;
+      overflow-x: hidden;
+    }
+
+    video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      text-shadow: 2px 2px 8px black;
+    }
+
+    .search-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 40vh;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 10px 20px;
+      width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      background: #0078ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .search-box button:hover {
+      background: #005ec2;
+    }
+
+    .bmw-info {
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 25px 40px;
+      margin: 0 40px 20px;
+      border-radius: 15px;
+      text-shadow: 2px 2px 6px black;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .audio-section {
+      margin: 30px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .audio-section h2 {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .audio-item {
+      text-align: center;
+      color: white;
+      margin-bottom: 25px;
+    }
+
+    .audio-item p {
+      font-size: 18px;
+      font-weight: 600;
+      text-shadow: 1px 1px 5px black;
+    }
+
+    audio {
+      width: 80%;
+      border-radius: 25px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      margin: 40px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      border-radius: 15px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .fullscreen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .fullscreen img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 20px; left: 20px;
+      width: 40px; height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 0 10px black;
+    }
+
+    .back-button:hover {
+      background: white;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline>
+    <source src="media/video.mp4" type="video/mp4">
+  </video>
+
+  <div class="search-container">
+    <h1>BMW M4 Competition</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search BMW M4...">
+      <button onclick="searchImages()">Search</button>
+    </div>
+  </div>
+
+  <div class="bmw-info">
+    <p>
+      The BMW M4 is a high-performance sports coupe powered by a 3.0L twin-turbo inline-6 engine
+      producing up to 503 hp. It goes 0–100 km/h in just 3.4 seconds, with adaptive suspension,
+      carbon roof, and M sport interiors. The M4 offers a balance of track-ready speed and luxurious
+      comfort, featuring iDrive 8, Harman Kardon audio, and M xDrive for superior grip.
+    </p>
+  </div>
+
+  <div class="audio-section">
+    <h2>BMW Exhaust Sounds</h2>
+    <div class="audio-item">
+      <p>BMW M4 Silencer Sound</p>
+      <audio controls>
+        <source src="media/m4.mp3" type="audio/mp3">
+      </audio>
+    </div>
+    <div class="audio-item">
+      <p>BMW XM Exhaust Sound</p>
+      <audio controls>
+        <source src="media/xm.mp3" type="audio/mp3">
+      </audio>
+    </div>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <img src="media/img1.jpg" alt="BMW M4 golden shiny eyes">
+    <img src="media/img2.jpg" alt="BMW M4 red colour">
+    <img src="media/img3.jpg" alt="BMW M4 eyes">
+    <img src="media/img4.jpg" alt="BMW M4 white colour">
+    <img src="media/img5.jpg" alt="BMW M4 grey">
+    <img src="media/img6.jpg" alt="BMW M4 steering">
+    <img src="media/img7.jpg" alt="BMW M4 black">
+    <img src="media/img8.jpg" alt="BMW M4 single picture">
+    <img src="media/img9.jpg" alt="BMW M4 sky blue">
+  </div>
+
+  <div class="fullscreen" id="fullscreenView">
+    <button class="back-button" onclick="closeFullscreen()">⟵</button>
+    <img id="fullscreenImg" src="" alt="">
+  </div>
+
+  <script>
+    function searchImages() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const images = document.querySelectorAll('#gallery img');
+      images.forEach(img => {
+        img.style.display = img.alt.toLowerCase().includes(input) ? 'block' : 'none';
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('keyup', searchImages);
+
+    const fullscreenView = document.getElementById('fullscreenView');
+    const fullscreenImg = document.getElementById('fullscreenImg');
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        fullscreenImg.src = img.src;
+        fullscreenView.style.display = 'flex';
+      });
+    });
+
+    function closeFullscreen() {
+      fullscreenView.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
